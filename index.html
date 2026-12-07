@@ -663,7 +663,11 @@
             <div class="contact-info">
               <div>📍 위치: 부산광역시 금정구 부곡초 인근</div>
               <div>⏰ 운영: 평일 오후 초등부 반별 수업 (사전 예약 상담)</div>
-              <div>📞 연락처: 상담 신청 후 안내 (추후 번호 입력 가능)</div>
+              <div>📞 연락처: <a href="tel:010-2833-6157" style="text-decoration:underline;font-weight:700;">010-2833-6157</a> (수업 중엔 문자 부탁드려요)</div>
+            </div>
+            <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;">
+              <a href="tel:010-2833-6157" class="btn" style="background:#fff;color:var(--primary-dark);padding:11px 18px;font-size:0.92rem;">📞 전화 걸기</a>
+              <a href="sms:010-2833-6157" class="btn" style="background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.35);padding:11px 18px;font-size:0.92rem;">💬 문자 상담하기</a>
             </div>
           </div>
 
@@ -677,8 +681,8 @@
               <option>초등 5~6학년</option>
             </select>
             <textarea id="memo" placeholder="궁금한 점이나 희망 상담 시간대를 적어 주세요."></textarea>
-            <button type="submit" class="btn btn-primary" style="width:100%;">상담 신청 내용 확인하기</button>
-            <div class="form-notice" id="formResult"></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">문자로 상담 신청하기</button>
+            <div class="form-notice" id="formResult">모바일에서는 문자 앱으로 바로 연결됩니다.</div>
           </form>
         </div>
       </div>
@@ -703,9 +707,12 @@
       e.preventDefault();
       const name = document.getElementById('parentName').value.trim();
       const grade = document.getElementById('studentGrade').value || '미선택';
+      const memo = document.getElementById('memo').value.trim() || '레벨테스트 및 수업 상담 문의드립니다.';
+      const smsBody = `[지니쌤영어공부방 상담문의]\n성함/연락처: ${name}\n아이 학년: ${grade}\n문의 내용: ${memo}`;
       const result = document.getElementById('formResult');
       result.style.color = '#1B6B4A';
-      result.textContent = `${name}님(${grade}) 상담 내용이 정리되었습니다. 실제 배포 시 원장님 연락처·오픈채팅과 연결해 바로 접수할 수 있습니다.`;
+      result.textContent = `010-2833-6157 문자 앱으로 연결합니다. (PC에서는 010-2833-6157로 문자 주세요!)`;
+      window.location.href = `sms:010-2833-6157?body=${encodeURIComponent(smsBody)}`;
     });
   </script>
 </body>
